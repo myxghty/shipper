@@ -13,10 +13,10 @@ You need **Python 3.10+**, **git**, and the **GitHub CLI** (`gh`).
 
 ```bash
 pipx install git+https://github.com/myxghty/shipper
-gh auth login        # log in to GitHub once (ship never touches your token)
+gh auth login        
 ```
 
-> No pipx? Use `pip install git+https://github.com/myxghty/shipper` instead.
+> No pipx? replace pipx with pip
 
 ### 2. Go to your project
 
@@ -30,7 +30,7 @@ cd my-project
 ship check
 ```
 
-shows what's ready and what's missing, without changing anything:
+runs only the checks without commiting:
 
 ```
 Checking project...
