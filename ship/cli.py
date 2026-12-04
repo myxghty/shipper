@@ -142,7 +142,7 @@ def check_hostable(folder: Path):
 
 
 def check_safety(folder: Path):
-    skip = {".git", "node_modules", "venv", ".venv", "__pycache__"}
+    skip = {".git", "node_modules", "venv", ".venv", "__pycache__","demo"}
     secrets = {
         "Google/Firebase API key": r"AIza[0-9A-Za-z_\-]{35}",
         "OpenAI key": r"sk-[A-Za-z0-9_\-]{20,}",

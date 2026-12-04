@@ -1,0 +1,1 @@
+const apiKey = "AIzaSyFAKE_KEY_FOR_SHIP_DEMO_0000000000";
