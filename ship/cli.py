@@ -1,4 +1,5 @@
 import argparse
+from pathlib import Path
 
 def main():
     parser = argparse.ArgumentParser(description="Ship CLI")
@@ -8,9 +9,9 @@ def main():
     args = parser.parse_args()
 
     if args.command=='check': 
-        print(f"Checking the file: {args.check}")
+        print(f"Checking the file:")
     elif args.command=='open':
-        print(f"Opening the site: {args.open}")
+        print(f"Opening the site:")
     else:
         print(f"Executing the ship command with private={args.private}")
     
