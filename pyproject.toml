@@ -1,0 +1,11 @@
+[project]
+name = "ship"
+version = "0.1.0"
+dependencies = ["rich"]
+
+[project.scripts]
+ship = "ship.cli:main"
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
