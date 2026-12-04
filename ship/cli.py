@@ -206,9 +206,9 @@ def ready_to_ship(results):
 def main():
     parser = argparse.ArgumentParser(prog="ship", description="Check a project is ready, then publish it to GitHub.")
     parser.add_argument("--version", action="version", version="ship 1.0")
-    parser.add_argument("command", nargs="?", default="ship", choices=["ship", "check", "open"],
-                        help="what to do (default: ship)")
+    parser.add_argument("command", nargs="?", default="ship", choices=["ship", "check", "open"], help="what to do (default: ship)")
     parser.add_argument("--private", action="store_true", help="create the GitHub repo as private")
+    parser.add_argument("--dry-run", action="store_true", help="see what would happen without changing anything")
     args = parser.parse_args()
 
     if args.command == "check":
@@ -218,12 +218,20 @@ def main():
     elif args.command == "open":
         open_site()
 
-    else:  # ship
+    else: 
         folder = Path.cwd()
         console.print("[bold]Checking project...[/]")
         results = run_checks(folder)
         show_results(results)
         if not ready_to_ship(results) or not basic_check():
+            return
+        if args.dry_run:
+            name = folder.name.lower().replace(" ", "-")
+            console.print("\n[bold cyan]Dry run, so nothing will be changed:[/]")
+            console.print(f"would commit all files")
+            console.print(f"would create repo '{escape(name)}' ({'private' if args.private else 'public'}) and push")
+            if (folder / "index.html").exists() and not args.private:
+                console.print(f"would enable GitHub Pages at https://<you>.github.io/{escape(name)}/")
             return
 
         try:

@@ -68,6 +68,17 @@ Shipped! https://yourname.github.io/my-project/
 | `ship --private` | Publish as a private repo (Pages is skipped) |
 | `ship --help` | Show help |
 
+## Try it in seconds
+1. Click **Open in Codespaces** below
+2. In the terminal:
+   ```bash
+   pip install -e .
+   cd demo
+   ship check        
+   ship --dry-run   
+   ```
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/myxghty/shipper)
+
 ## AI Disclosue
 AI was used in assissting for the making of the git commands.
 
